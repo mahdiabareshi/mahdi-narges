@@ -627,8 +627,9 @@ function ghReady(){
     else return Promise.reject(new Error('backend off'));
   }
   if(!ghReadyP){
-    ghReadyP=fetch('config.json',{cache:'no-store'})
-      .catch(function(){return fetch(RAW_CONFIG,{cache:'no-store'});})
+    var bust='_='+Date.now();
+    ghReadyP=fetch('config.json?'+bust,{cache:'no-store'})
+      .catch(function(){return fetch(RAW_CONFIG+'?'+bust,{cache:'no-store'});})
       .then(function(r){
         if(!r.ok)throw new Error('cfg '+r.status);
         return r.json();
